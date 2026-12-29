@@ -520,8 +520,8 @@ pub struct WorkShiftResume {
 
 fn truncate_comment(s: &str) -> String {
     let s = s.replace('\n', " ");
-    if s.chars().count() > 80 {
-        format!("{}…", s.chars().take(79).collect::<String>())
+    if s.len() > 80 {
+        format!("{}…", &s[..79])
     } else {
         s
     }
